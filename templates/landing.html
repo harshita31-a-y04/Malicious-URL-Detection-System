@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain Security Analyzer | Professional Security Platform</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark: #0A1F0F;
+            --primary-green: #1A472A;
+            --accent-green: #2E8B57;
+            --accent-light: #3CB371;
+            --text-primary: #FFFFFF;
+            --text-secondary: #CCD5D6;
+            --card-bg: rgba(26, 71, 42, 0.15);
+            --border-color: rgba(46, 139, 87, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .section-title h2 span {
+            color: var(--accent-light);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-light);
+        }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background-color: rgba(10, 31, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--accent-light);
+            margin-right: 8px;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.25rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: rgba(46, 139, 87, 0.1);
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, rgba(10, 31, 15, 0.9) 0%, rgba(26, 71, 42, 0.8) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-green) 0%, transparent 70%);
+            opacity: 0.1;
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-content h1 span {
+            color: var(--accent-light);
+        }
+        
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(46, 139, 87, 0.3);
+        }
+        
+        .btn-outline-custom {
+            background-color: transparent;
+            color: var(--accent-light);
+            border: 2px solid var(--accent-light);
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: rgba(46, 139, 87, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* ===== HOW IT WORKS ===== */
+        .how-it-works {
+            padding: 100px 0;
+            background-color: rgba(10, 31, 15, 0.7);
+        }
+        
+        .step-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-light);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-green);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+        }
+        
+        .step-card h4 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .step-card p {
+            color: var(--text-secondary);
+        }
+        
+        /* ===== FEATURES ===== */
+        .features {
+            padding: 100px 0;
+            background-color: var(--primary-dark);
+        }
+        
+        .feature-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-light);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(46, 139, 87, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--accent-light);
+        }
+        
+        .feature-card h4 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+        
+        /* ===== TEAM ===== */
+        .team {
+            padding: 100px 0;
+            background-color: rgba(10, 31, 15, 0.7);
+        }
+        
+        .team-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+        
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-green);
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover .team-img {
+            border-color: var(--accent-light);
+            transform: scale(1.05);
+        }
+        
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-role {
+            color: var(--accent-light);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .team-bio {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: #08180A;
+            padding: 80px 0 30px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo i {
+            color: var(--accent-light);
+            margin-right: 8px;
+        }
+        
+        .footer p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer h5 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-light);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(46, 139, 87, 0.1);
+            color: var(--accent-light);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-light);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(46, 139, 87, 0.2);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 150px 0 80px;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.9rem;
+            }
+            
+            .btn-primary-custom, .btn-outline-custom {
+                display: block;
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt"></i> DomainSecure
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#team">Team</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="/login" class="btn btn-outline-custom">Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a href="/register" class="btn btn-primary-custom">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>Advanced <span>Domain Security</span> Analysis Platform</h1>
+                        <p>Comprehensive real-time security analysis with WHOIS, DNS, IP reputation, Threat Intelligence & AI-powered vulnerability detection. Protect your digital assets with enterprise-grade security tools.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="/register" class="btn btn-primary-custom">
+                                <i class="fas fa-rocket me-2"></i> Get Started
+                            </a>
+                            <a href="#how-it-works" class="btn btn-outline-custom">
+                                <i class="fas fa-play-circle me-2"></i> How it Works
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="text-center">
+                        <div class="bg-dark p-4 rounded-3 border border-success border-opacity-25">
+                            <h4 class="mb-3 text-success">Live Security Dashboard</h4>
+                            <div class="row text-center">
+                                <div class="col-4 mb-3">
+                                    <div class="display-6 fw-bold text-success">500K+</div>
+                                    <small class="text-secondary">Domains Analyzed</small>
+                                </div>
+                                <div class="col-4 mb-3">
+                                    <div class="display-6 fw-bold text-success">99.8%</div>
+                                    <small class="text-secondary">Accuracy Rate</small>
+                                </div>
+                                <div class="col-4 mb-3">
+                                    <div class="display-6 fw-bold text-success">24/7</div>
+                                    <small class="text-secondary">Real-time Monitoring</small>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <code class="text-success">$ domain-analyze --target example.com --full-scan</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>How It <span>Works</span></h2>
+                <p class="text-secondary mt-3">Three simple steps to comprehensive domain security analysis</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>Enter Domain</h4>
+                        <p>Input any domain name or IP address for analysis. Our system supports all TLDs and subdomains with instant validation.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>Deep Analysis</h4>
+                        <p>Our engines perform 20+ security checks including WHOIS, DNS, SSL, IP reputation, and threat intelligence analysis.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Get Results</h4>
+                        <p>Receive a comprehensive security report with risk scores, vulnerabilities, and actionable recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Key <span>Features</span></h2>
+                <p class="text-secondary mt-3">Enterprise-grade security analysis tools</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4>WHOIS Intelligence</h4>
+                        <p>Complete domain registration analysis with historical data, ownership changes, and privacy detection.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h4>DNS Security Suite</h4>
+                        <p>Comprehensive DNS analysis with SPF, DKIM, DMARC records and DNS vulnerability scanning.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4>AI Threat Detection</h4>
+                        <p>Machine learning algorithms identify zero-day vulnerabilities and emerging threats in real-time.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>SSL/TLS Inspector</h4>
+                        <p>Deep SSL certificate analysis with cipher strength evaluation and configuration validation.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <h4>IP Reputation Engine</h4>
+                        <p>Global IP reputation database with threat intelligence feeds and malicious host detection.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Continuous Monitoring</h4>
+                        <p>24/7 domain monitoring with real-time alerts for security changes and emerging threats.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+
+    <!-- <section id="team" class="team">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Our <span>Team</span></h2>
+                <p class="text-secondary mt-3">Meet the security experts behind our platform</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" class="team-img" alt="Alex Morgan">
+                        <h4 class="team-name">Alex Morgan</h4>
+                        <p class="team-role">Chief Security Officer</p>
+                        <p class="team-bio">Former NSA cybersecurity analyst with 15+ years in threat intelligence and network security.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" class="team-img" alt="Sarah Chen">
+                        <h4 class="team-name">Sarah Chen</h4>
+                        <p class="team-role">AI Security Lead</p>
+                        <p class="team-bio">PhD in Machine Learning with specialization in anomaly detection and predictive security analytics.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" class="team-img" alt="Michael Rodriguez">
+                        <h4 class="team-name">Michael Rodriguez</h4>
+                        <p class="team-role">DNS Infrastructure</p>
+                        <p class="team-bio">DNS protocol expert with contributions to IETF standards and 12+ years in network security.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=761&q=80" class="team-img" alt="Priya Sharma">
+                        <h4 class="team-name">Priya Sharma</h4>
+                        <p class="team-role">Threat Intelligence</p>
+                        <p class="team-bio">Global threat researcher with expertise in APT groups and vulnerability disclosure programs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="footer-logo">
+                        <i class="fas fa-shield-alt"></i> DomainSecure
+                    </div>
+                    <p>Enterprise-grade domain security analysis platform used by security teams worldwide to protect digital assets and prevent cyber threats.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h5>Platform</h5>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">API Docs</a></li>
+                        <li><a href="#">Status</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contact Us</h5>
+                    <ul class="footer-links">
+                        <li class="mb-3">
+                            <i class="fas fa-envelope me-2 text-success"></i>
+                            <a href="mailto:support@domainsecure.com">support@domainsecure.com</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone me-2 text-success"></i>
+                            <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt me-2 text-success"></i>
+                            Security Hub, Silicon Valley
+                        </li>
+                    </ul>
+                    <a href="/register" class="btn btn-primary-custom mt-3">Get Started Free</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-md-start text-center mb-3 mb-md-0">
+                        &copy; 2024 DomainSecure. All rights reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end text-center">
+                        <a href="#" class="text-secondary text-decoration-none me-3">Privacy Policy</a>
+                        <a href="#" class="text-secondary text-decoration-none me-3">Terms of Service</a>
+                        <a href="#" class="text-secondary text-decoration-none">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                if(targetId === '#home') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.5rem 0';
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.2)';
+            } else {
+                navbar.style.padding = '1rem 0';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

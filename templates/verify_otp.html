@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Verify OTP - Domain Analyzer</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background-image: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0px 10px 35px rgba(0, 0, 0, 0.3);
+            padding: 45px !important;
+        }
+
+        .big-input {
+            font-size: 22px;
+            padding: 18px 16px;
+            height: 60px;
+            letter-spacing: 4px;
+            text-align: center;
+        }
+
+        .big-btn {
+            font-size: 20px;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        h3 {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        p, label {
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center">
+
+<div class="container">
+    <div class="glass-card mx-auto text-center text-white" style="max-width: 550px; margin-top: 70px;">
+
+        <h3 class="mb-3">Verify OTP</h3>
+
+        <p class="text-gray-200 mb-3">
+            OTP sent to <b>{{ email }}</b>
+        </p>
+
+        <form method="POST">
+
+            <label class="form-label text-white text-start w-100 mt-3">Enter OTP</label>
+            <input 
+                type="text" 
+                name="otp" 
+                maxlength="6" 
+                class="form-control big-input rounded-lg"
+                placeholder="Enter 6-digit code"
+                required
+            >
+
+            <button class="btn btn-success w-100 mt-4 big-btn fw-bold">
+                Verify
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
